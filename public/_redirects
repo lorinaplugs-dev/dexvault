@@ -1,0 +1,2 @@
+# Cloudflare Pages: serve the campaign page for legacy /campaign/<id> style links
+/campaign/*  /campaign/  200
