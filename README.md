@@ -17,6 +17,21 @@
 - **Wallet layer** — *Connect Phantom* connects a simulated Phantom wallet with a demo SOL balance, disconnect and copy-address. Built behind a `WalletProvider` interface in `src/lib/solana/wallet.ts` so `@solana/wallet-adapter-react` can be swapped in.
 - Dark Solana/DeFi design with emerald/cyan accents, responsive on mobile and desktop.
 
+## Network & donation wallet
+
+The frontend is configured for **Solana Mainnet**. The settings live in one place, [`src/lib/solana/config.ts`](src/lib/solana/config.ts):
+
+| Constant | Value |
+| --- | --- |
+| `DONATION_WALLET` | `EoUWVhYZGYJpkKs9U6CymacohJnPAP9ScXPWFD6u2H8U` |
+| `SOLANA_NETWORK` | `Solana Mainnet` |
+| `NETWORK_LABEL` | `SOLANA MAINNET` |
+| `SOLANA_CLUSTER` | `mainnet-beta` |
+
+- The `SOLANA MAINNET` badge appears in the header, in the connected-wallet dropdown, and in the escrow vault panel on each campaign page.
+- The donation wallet is shown with a one-click **Copy** button in the footer of every page, in the campaign detail sidebar (under the contribution panel), and in the connected-wallet dropdown.
+- Note: campaign contributions, refunds and payouts in this prototype are still simulated in the browser. Only SOL sent directly to the donation wallet is a real on-chain transfer.
+
 ## Tech stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · static export (`output: "export"`)
@@ -61,6 +76,7 @@ src/lib/store.tsx        app state + localStorage persistence + escrow actions
 src/lib/seed.ts          demo campaigns & contributions
 src/lib/logic.ts         status, progress, countdown helpers
 src/lib/solana/          base58, deterministic PDAs, mock tx signatures
+src/lib/solana/config.ts network labels (SOLANA MAINNET) + donation wallet
 src/lib/solana/wallet.ts WalletProvider interface + SimulatedPhantomProvider
 programs/dexvault-escrow Anchor escrow program (Rust)
 Anchor.toml              Anchor workspace config (devnet)

@@ -16,6 +16,7 @@ import {
 import { explorerAddressUrl, explorerTxUrl, shortenAddress } from "../../lib/solana";
 import { CampaignArt, Countdown, ProgressBar, StatusBadge } from "../../components/ui";
 import { useToast } from "../../components/Toast";
+import { DonationWallet, NetworkBadge } from "../../components/DonationWallet";
 
 export default function CampaignPage() {
   return (
@@ -168,7 +169,7 @@ function CampaignDetail() {
         </button>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr] [&>*]:min-w-0">
         <div className="space-y-6">
           <div className="card overflow-hidden">
             <CampaignArt campaign={campaign} className="h-44 sm:h-56" />
@@ -305,6 +306,10 @@ function CampaignDetail() {
 
             {/* Escrow vault */}
             <div className="mt-4 rounded-lg border border-white/[0.06] bg-black/30 p-3">
+              <div className="mb-2 flex items-center justify-between border-b border-white/[0.06] pb-2">
+                <span className="text-xs text-white/40">Network</span>
+                <NetworkBadge />
+              </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs text-white/40">Escrow vault PDA</span>
                 <EscrowBadge status={status} />
@@ -422,6 +427,7 @@ function CampaignDetail() {
                 <p className="text-center text-xs text-white/40">Your contribution: {formatSol(myTotal, 3)} SOL</p>
               )}
             </div>
+            <DonationWallet compact />
           </div>
         </aside>
       </div>

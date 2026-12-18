@@ -97,9 +97,9 @@ export function shortenAddress(address: string, chars = 4): string {
 }
 
 export function explorerAddressUrl(address: string): string {
-  return `https://explorer.solana.com/address/${address}?cluster=devnet`;
+  return `https://explorer.solana.com/address/${address}`;
 }
 
 export function explorerTxUrl(sig: string): string {
-  return `https://explorer.solana.com/tx/${sig}?cluster=devnet`;
+  return `https://explorer.solana.com/tx/${sig}`;
 }

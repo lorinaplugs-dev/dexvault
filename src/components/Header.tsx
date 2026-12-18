@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Logo } from "./Logo";
 import { WalletButton } from "./WalletButton";
+import { NetworkBadge } from "./DonationWallet";
 
 const NAV = [
   { href: "/", label: "Explore" },
@@ -38,9 +39,7 @@ export function Header() {
           </nav>
         </div>
         <div className="flex items-center gap-2">
-          <span className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-2.5 py-1 text-[11px] font-mono text-cyan-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" /> DEMO · DEVNET-READY
-          </span>
+          <span className="hidden md:inline-flex"><NetworkBadge /></span>
           <WalletButton />
           <button
             className="md:hidden btn-ghost h-10 w-10 rounded-lg grid place-items-center"
@@ -55,6 +54,7 @@ export function Header() {
       </div>
       {menu && (
         <nav className="md:hidden border-t border-white/[0.06] px-4 py-2 flex flex-col">
+          <div className="px-3 py-2"><NetworkBadge /></div>
           {NAV.map((n) => (
             <Link
               key={n.href}

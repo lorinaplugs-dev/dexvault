@@ -5,6 +5,7 @@ import { useStore } from "../lib/store";
 import { shortenAddress } from "../lib/solana";
 import { formatSol } from "../lib/logic";
 import { useToast } from "./Toast";
+import { NetworkBadge, DonationWallet } from "./DonationWallet";
 
 export function WalletButton() {
   const { connected, connecting, connect, disconnect, address, balance, hydrated } = useStore();
@@ -32,7 +33,7 @@ export function WalletButton() {
           toast("Phantom connected (simulated demo wallet)", "success");
         }}
         disabled={connecting}
-        className="btn-primary inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3 sm:px-4 text-sm"
+        className="btn-primary inline-flex h-10 items-center gap-2 rounded-lg px-3 sm:px-4 text-sm"
       >
         <PhantomIcon />
         {connecting ? "Connecting…" : "Connect Phantom"}
@@ -55,6 +56,7 @@ export function WalletButton() {
         <div className="absolute right-0 mt-2 w-72 card p-4 shadow-2xl z-50 bg-[#0a0f17]">
           <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-white/50">
             <PhantomIcon /> Simulated Phantom
+            <span className="ml-auto"><NetworkBadge /></span>
           </div>
           <div className="mt-3 text-2xl font-semibold">
             {formatSol(balance, 4)} <span className="text-sm text-white/50">SOL</span>
@@ -88,6 +90,7 @@ export function WalletButton() {
           <p className="mt-3 text-[11px] leading-relaxed text-white/40">
             Demo mode: no real transactions are signed. Balances are simulated in your browser.
           </p>
+          <DonationWallet compact className="mt-3" />
         </div>
       )}
     </div>
